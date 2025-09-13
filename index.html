@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Raça dos Humanos - Arquivo Histórico</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Libre Baskerville', serif;
+            background: linear-gradient(135deg, #f5f5f0 0%, #e8e8e0 30%, #d3d3c8 70%, #c0c0b8 100%);
+            min-height: 100vh;
+            color: #2c2c2c;
+            line-height: 1.6;
+            position: relative;
+        }
+
+        /* Efeito de papel de jornal vintage */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                repeating-linear-gradient(
+                    0deg,
+                    transparent,
+                    transparent 2px,
+                    rgba(0,0,0,0.03) 2px,
+                    rgba(0,0,0,0.03) 4px
+                ),
+                repeating-linear-gradient(
+                    90deg,
+                    transparent,
+                    transparent 2px,
+                    rgba(0,0,0,0.02) 2px,
+                    rgba(0,0,0,0.02) 4px
+                );
+            pointer-events: none;
+            opacity: 0.5;
+        }
+
+        /* Textura de papel envelhecido */
+        body::after {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                radial-gradient(circle at 25% 25%, rgba(139,69,19,0.1) 0%, transparent 50%),
+                radial-gradient(circle at 75% 75%, rgba(160,82,45,0.08) 0%, transparent 50%),
+                radial-gradient(circle at 50% 50%, rgba(105,105,105,0.05) 0%, transparent 50%);
+            pointer-events: none;
+            animation: aging 30s ease-in-out infinite alternate;
+        }
+
+        @keyframes aging {
+            0% { opacity: 0.3; }
+            100% { opacity: 0.6; }
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Header estilo jornal vintage */
+        .header {
+            text-align: center;
+            margin-bottom: 3rem;
+            background: rgba(240, 240, 235, 0.95);
+            padding: 2.5rem;
+            border: 3px double #666;
+            box-shadow: 
+                inset 0 0 20px rgba(0,0,0,0.1),
+                0 8px 20px rgba(0,0,0,0.15);
+            position: relative;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            right: 10px;
+            bottom: 10px;
+            border: 1px solid #999;
+            pointer-events: none;
+        }
+
+        .newspaper-date {
+            font-family: 'Old Standard TT', serif;
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 4rem;
+            color: #333;
+            text-shadow: 2px 2px 0px #ccc;
+            margin: 1rem 0;
+            font-weight: 700;
+            letter-spacing: 3px;
+        }
+
+        .header .subtitle {
+            font-family: 'Old Standard TT', serif;
+            font-size: 1.2rem;
+            color: #555;
+            font-style: italic;
+            border-top: 2px solid #999;
+            border-bottom: 2px solid #999;
+            padding: 0.8rem 0;
+            margin-top: 1rem;
+        }
+
+        /* Seções estilo colunas de jornal */
+        .section {
+            background: rgba(248, 248, 243, 0.9);
+            margin: 2.5rem 0;
+            padding: 2rem;
+            border: 1px solid #bbb;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            position: relative;
+        }
+
+        .section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #666 0%, #999 50%, #666 100%);
+        }
+
+        .section h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: #333;
+            margin-bottom: 1.5rem;
+            text-align: center;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            border-bottom: 3px double #666;
+            padding-bottom: 1rem;
+        }
+
+        /* Estilo de texto de jornal */
+        .history-content {
+            font-size: 1.1rem;
+            line-height: 1.7;
+            text-align: justify;
+            columns: 2;
+            column-gap: 2rem;
+            column-rule: 1px solid #ccc;
+            text-indent: 1.5rem;
+        }
+
+        .history-content p {
+            margin-bottom: 1rem;
+            hyphens: auto;
+        }
+
+	.history-content p:first-child::before {
+	    content: "Os";
+ 	   font-size: 3.5rem;
+ 	   font-family: 'Playfair Display', serif;
+  	  float: left;
+  	  line-height: 3rem;
+  	  padding-right: 8px;
+  	  margin-top: 4px;
+  	  color: #444;
+  	  font-weight: 700;
+	}
+
+        /* Curiosidades estilo lista de jornal */
+        .curiosities ul {
+            list-style: none;
+            padding: 0;
+            columns: 1;
+        }
+
+        .curiosities li {
+            background: rgba(235, 235, 230, 0.8);
+            margin: 0.8rem 0;
+            padding: 1rem 1.5rem;
+            border-left: 4px solid #666;
+            font-size: 1.05rem;
+            transition: all 0.3s ease;
+            position: relative;
+            break-inside: avoid;
+        }
+
+        .curiosities li::before {
+            content: '●';
+            color: #666;
+            font-weight: bold;
+            margin-right: 0.8rem;
+            font-size: 1.2rem;
+        }
+
+        .curiosities li:hover {
+            background: rgba(225, 225, 220, 0.9);
+            transform: translateX(3px);
+            box-shadow: 2px 2px 8px rgba(0,0,0,0.1);
+        }
+
+        /* Gallery estilo foto de jornal */
+        .gallery {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            grid-template-rows: 1fr 1fr;
+            gap: 1.5rem;
+            padding: 1rem 0;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .image-card {
+            background: rgba(245, 245, 240, 0.9);
+            padding: 1rem;
+            border: 2px solid #999;
+            box-shadow: 
+                0 4px 8px rgba(0,0,0,0.2),
+                inset 0 0 10px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .image-card::before {
+            content: '';
+            position: absolute;
+            top: 8px;
+            left: 8px;
+            right: 8px;
+            bottom: 8px;
+            border: 1px solid #bbb;
+            pointer-events: none;
+        }
+
+        .image-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 
+                0 8px 16px rgba(0,0,0,0.3),
+                inset 0 0 15px rgba(0,0,0,0.08);
+        }
+
+        .image-card img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border: 1px solid #aaa;
+            filter: sepia(20%) contrast(1.1) brightness(0.95);
+            transition: all 0.3s ease;
+        }
+
+        .image-card:hover img {
+            filter: sepia(10%) contrast(1.2) brightness(1.05);
+        }
+
+        .image-card h3 {
+            font-family: 'Old Standard TT', serif;
+            color: #444;
+            font-size: 1.1rem;
+            margin-top: 0.8rem;
+            text-align: center;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Modal para expansão das imagens */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.8);
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal.active {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            max-width: 90%;
+            max-height: 90%;
+            position: relative;
+        }
+
+        .modal-content img {
+            width: 100%;
+            height: auto;
+            border: 3px solid #fff;
+            box-shadow: 0 0 30px rgba(0,0,0,0.5);
+        }
+
+        .close {
+            position: absolute;
+            top: -40px;
+            right: -10px;
+            color: #fff;
+            font-size: 35px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+
+        .close:hover {
+            color: #ccc;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Responsive design */
+        @media (max-width: 768px) {
+            .container {
+                padding: 1rem;
+            }
+            
+            .header h1 {
+                font-size: 2.8rem;
+            }
+            
+            .history-content {
+                columns: 1;
+            }
+            
+            .gallery {
+                grid-template-columns: 1fr;
+                grid-template-rows: repeat(4, 1fr);
+            }
+            
+            .image-card img {
+                height: 200px;
+            }
+        }
+
+        /* Scrollbar vintage */
+        ::-webkit-scrollbar {
+            width: 14px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border: 1px solid #ccc;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, #999, #666);
+            border: 1px solid #555;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(180deg, #777, #444);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="newspaper-date">ARQUIVO HISTÓRICO • RPG • VOL. IV</div>
+            <h1>HUMANOS</h1>
+            <p class="subtitle">A Crônica da Evolução e Adaptabilidade Através dos Tempos</p>
+        </header>
+
+        <section class="section">
+            <h2>História dos Humanos</h2>
+            <div class="history-content">
+                <p>Humanos foram possivelmente a raça que mais evoluíram, passando de Hominídeos (7-4 milhões de anos atrás), Australopitecos (4-2 milhões de anos atrás), Primeiros Homo (2,5-1,8 milhões de anos atrás), Hominídeos Arcaicos (800-200 mil anos), Homo sapiens (300 mil anos presente). Se tornaram a raça que dominaram tudo, seja do fogo á pólvora, seja da espada aos canhões. Os humanos sempre vão se adaptar independentemente do que acontecer, esse é o dom da humanidade.</p>
+
+                <p>Os humanos se tornaram o que são hoje graças aos seus principais líderes antigos. No Egito Antigo, Ramsés II ergueu templos monumentais e firmou o primeiro tratado de paz registrado, provando que poder e diplomacia podiam andar lado a lado. Séculos depois, Alexandre, o Grande atravessou continentes, levando a cultura helenística da Grécia até a Índia e inaugurando um mundo mais interconectado. Em Roma, César Augusto consolidou o império após anos de guerras civis e inaugurou a Pax Romana, um período de paz e prosperidade que ecoaria por séculos.</p>
+
+                <p>Com o colapso de impérios, a Idade Média viu novos visionários. Justiniano I, de Bizâncio, preservou e reformou o direito romano, enquanto Carlos Magno unificou a Europa Ocidental e promoveu um renascimento cultural. Mas ninguém expandiu horizontes como Gêngis Khan, cujo Império Mongol criou pontes comerciais e culturais que uniram Europa e Ásia.</p>
+
+                <p>O Renascimento e a Era Moderna trouxeram líderes como Isabel I da Inglaterra, que transformou seu país em potência marítima e cultural. No leste europeu, Pedro, o Grande modernizou a Rússia, abrindo-a ao Ocidente. Mais tarde, Napoleão Bonaparte reformou leis, derrubou monarquias e redesenhou fronteiras, deixando um legado político e jurídico que ainda influencia nações.</p>
+
+                <p>Nos dias de hoje, o maior líder ditador é nomeado de Adolf Hitler, líder da Alemanha nazista, desencadeou a Segunda Guerra Mundial ao invadir a Polônia em 1939, causando a morte de dezenas de milhões de pessoas e a destruição de cidades por toda a Europa. Ele é o principal responsável pelo Holocausto, no qual cerca de seis milhões de Kaijus e milhões de outros grupos como demônios, mutantes, pessoas com deficiência, opositores políticos, homossexuais e Judeus foram perseguidos e assassinados. Seu regime totalitário suprime direitos, usou propaganda para controlar a população e promoveu ódio racial e violência sistemática.</p>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>Dados e Curiosidades</h2>
+            <div class="curiosities">
+                <ul>
+                    <li>Humanos morrem com um tiro na cabeça</li>
+                    <li>Humanos podem se tornar Cyborgs</li>
+                    <li>Humanos podem se tornar Mutantes</li>
+                    <li>Humanos são a única raça capaz de agir mesmo com ferimentos fatais</li>
+                    <li>Humanos são a raça mais sentimentais</li>
+                    <li>Humanos possuem o corpo mais frágil dentre todas as raças</li>
+                    <li>Humanos são possivelmente a raça com os melhores artistas marciais</li>
+                    <li>Humanos jamais vão ser tão fortes quanto outras raças, porém sua inteligência e adaptabilidade os permitem ser tão perigosos quanto</li>
+                    <li>Há uma lenda de que quando um humano come a carne de outro humano várias e várias vezes, ele tende aos poucos se tornar um demônio</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>Registros Fotográficos</h2>
+            <div class="gallery">
+                <div class="image-card" onclick="openModal('images/Kishibe.png', 'Kishibe')">
+                    <img src="images/Kishibe.png" alt="Kishibe - Registro Humano">
+                    <h3>Kishibe</h3>
+                </div>
+                <div class="image-card" onclick="openModal('images/Yoshida.png', 'Yoshida')">
+                    <img src="images/Yoshida.png" alt="Yoshida - Registro Humano">
+                    <h3>Yoshida</h3>
+                </div>
+                <div class="image-card" onclick="openModal('images/Quanxi.png', 'Quanxi')">
+                    <img src="images/Quanxi.png" alt="Quanxi - Registro Humano">
+                    <h3>Quanxi</h3>
+                </div>
+                <div class="image-card" onclick="openModal('images/Himeno.png', 'Himeno')">
+                    <img src="images/Himeno.png" alt="Himeno - Registro Humano">
+                    <h3>Himeno</h3>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Modal para expansão das imagens -->
+    <div id="imageModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <img id="modalImage" src="" alt="">
+        </div>
+    </div>
+
+    <script>
+        function openModal(imageSrc, altText) {
+            const modal = document.getElementById('imageModal');
+            const modalImg = document.getElementById('modalImage');
+            
+            modal.classList.add('active');
+            modalImg.src = imageSrc;
+            modalImg.alt = altText;
+            
+            // Fechar modal ao clicar fora da imagem
+            modal.addEventListener('click', function(e) {
+                if (e.target === modal) {
+                    closeModal();
+                }
+            });
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('imageModal');
+            modal.classList.remove('active');
+        }
+
+        // Fechar modal com a tecla Escape
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeModal();
+            }
+        });
+    </script>
+</body>
+</html>
